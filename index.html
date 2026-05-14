@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>记忆序列 — 挑战你的工作记忆</title>
+    <meta name="description" content="记住越来越长的颜色序列，测试你的短期记忆力极限！">
+    <meta property="og:title" content="记忆序列 — 挑战你的记忆力">
+    <meta property="og:description" content="我的记忆跨度达到了 X 关，快来挑战我！">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+<body>
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <button id="sound-toggle" class="sound-toggle" aria-label="切换音效">
+        <span class="sound-on">🔊</span>
+        <span class="sound-off hidden">🔇</span>
+    </button>
+
+    <div id="app">
+        <!-- ====== 开始画面 ====== -->
+        <div id="start-screen" class="screen active">
+            <div class="screen-content">
+                <div class="logo-wrapper">
+                    <span class="logo">🧠</span>
+                </div>
+                <h1 class="title">记忆序列</h1>
+                <p class="subtitle">记住颜色序列，挑战记忆极限</p>
+                <div class="stats-preview">
+                    <div class="stat-item">
+                        <span class="stat-number" id="preview-best">--</span>
+                        <span class="stat-label">最高记录</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="preview-streak">--</span>
+                        <span class="stat-label">连续天数</span>
+                    </div>
+                </div>
+                <button id="start-btn" class="btn-primary">
+                    <span>开始挑战</span>
+                    <span class="btn-shortcut">Space</span>
+                </button>
+                <p class="hint">或按 <kbd>空格键</kbd> 开始</p>
+            </div>
+        </div>
+
+        <!-- ====== 游戏画面 ====== -->
+        <div id="game-screen" class="screen">
+            <div class="game-hud">
+                <div class="hud-level">
+                    <span class="hud-label">关卡</span>
+                    <span class="hud-value" id="hud-level">1</span>
+                </div>
+                <div class="hud-best">
+                    <span class="hud-label">最佳</span>
+                    <span class="hud-value" id="hud-best">--</span>
+                </div>
+            </div>
+            <div class="game-board" id="game-board">
+                <button class="pad pad-0" data-index="0" aria-label="左上按钮">
+                    <span class="pad-key">Q</span>
+                </button>
+                <button class="pad pad-1" data-index="1" aria-label="右上按钮">
+                    <span class="pad-key">W</span>
+                </button>
+                <button class="pad pad-2" data-index="2" aria-label="左下按钮">
+                    <span class="pad-key">A</span>
+                </button>
+                <button class="pad pad-3" data-index="3" aria-label="右下按钮">
+                    <span class="pad-key">S</span>
+                </button>
+            </div>
+            <div class="game-status" id="game-status">
+                <span class="status-dot"></span>
+                <span class="status-text">准备开始</span>
+            </div>
+            <p class="keyboard-guide">
+                <span>键盘 <kbd>Q</kbd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd></span>
+            </p>
+        </div>
+
+        <!-- ====== 结果画面 ====== -->
+        <div id="result-screen" class="screen">
+            <div class="screen-content">
+                <div class="result-badge" id="result-icon"></div>
+                <h2 class="result-rank" id="result-rank">记忆达人</h2>
+                <div class="result-score">
+                    <span class="score-num" id="result-score-num">0</span>
+                    <span class="score-text">关</span>
+                </div>
+                <p class="result-msg" id="result-msg"></p>
+                <div class="result-metrics">
+                    <div class="metric">
+                        <span class="metric-value" id="result-best">--</span>
+                        <span class="metric-label">最高记录</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value" id="result-today">--</span>
+                        <span class="metric-label">今日局数</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value" id="result-streak">--</span>
+                        <span class="metric-label">连续天数</span>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn-primary" id="replay-btn">再来一局</button>
+                    <button class="btn-outline" id="share-btn">📤 分享成绩</button>
+                    <button class="btn-ghost" id="home-btn">返回首页</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
